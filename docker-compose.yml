@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:5000"
+    environment:
+      - MONGODB_URI=mongodb+srv://lofi_kun:Sniper!23123@cluster0.hutusmg.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_BACKEND_URL: http://localhost:3001/api/v1
+    ports:
+      - "3000:80"
